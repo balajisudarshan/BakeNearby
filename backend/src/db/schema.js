@@ -1,9 +1,16 @@
-const { index } = require('drizzle-orm/gel-core');
-const { integer, boolean } = require('drizzle-orm/gel-core');
-const { pgEnum } = require('drizzle-orm/pg-core');
-const { pgTable, serial, text, timestamp } = require('drizzle-orm/pg-core');
+const {
+    pgTable,
+    serial,
+    text,
+    timestamp,
+    integer,
+    boolean,
+    index,
+    pgEnum
+} = require('drizzle-orm/pg-core');
 
-const userRole = pgEnum('user_role', ['customer', 'baker', 'admin'])
+const userRole = pgEnum('user_role', ['customer', 'baker', 'admin']);
+
 const users = pgTable('users', {
     id: serial('id').primaryKey(),
     name: text('name').notNull(),
@@ -12,7 +19,6 @@ const users = pgTable('users', {
     role: userRole('role').notNull().default('baker'), // Default to 'baker' since customers don't need accounts in v1
     createdAt: timestamp('created_at').defaultNow().notNull(),
 });
-
 
 const bakers = pgTable('bakers', {
     id: serial('id').primaryKey(),
@@ -29,8 +35,6 @@ const bakers = pgTable('bakers', {
     isPublished: boolean('is_published').notNull().default(false),
     isFeatured: boolean('is_featured').notNull().default(false),
     createdAt: timestamp('created_at').defaultNow().notNull(),
-
-
-}, (t) => [index('bakers_published_idx').on(t.isPublished)])
+}, (t) => [index('bakers_published_idx').on(t.isPublished)]);
 
 module.exports = { users, userRole, bakers };
